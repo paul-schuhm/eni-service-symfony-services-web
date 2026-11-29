@@ -36,7 +36,9 @@ php -S localhost:5001
 ~~~
 
 ~~~bash
-curl localhost:5001 | jq
+curl -w '%{http_code}\n' localhost:5001 | jq
+curl -w '%{http_code}\n' localhost:5001?page=2 | jq
+curl -w '%{http_code}\n' localhost:5001/wrong-url | jq
 ~~~
 
 ## Tooling
@@ -44,13 +46,14 @@ curl localhost:5001 | jq
 ### Formateur
 
 ~~~bash
-./vendor/bin/phpcs src
+./vendor/bin/phpcs --standard=PSR12 src
+./vendor/bin/phpcbf --standard=PSR12 src
 ~~~
 
 ### Analyse statique/Lint
 
 ~~~bash
-./vendor/bin/phpstan analyze -l6 src
+./vendor/bin/phpstan analyze -l8 src
 ~~~
 
 ### Tests unitaires

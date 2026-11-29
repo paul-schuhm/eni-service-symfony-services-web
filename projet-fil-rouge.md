@@ -11,7 +11,7 @@
     - [Partie 2 : migration vers du PHP *moderne* avec l'*autoloading* PSR-4 et Composer](#partie-2--migration-vers-du-php-moderne-avec-lautoloading-psr-4-et-composer)
     - [Partie 3 : Qualité et tests](#partie-3--qualité-et-tests)
       - [Appliquer les *coding standards* de Symfony](#appliquer-les-coding-standards-de-symfony)
-      - [Utiliser le Linter/Analyseur statique phpStan](#utiliser-le-linteranalyseur-statique-phpstan)
+      - [Analyse statique avec phpStan](#analyse-statique-avec-phpstan)
       - [Générer la documentation](#générer-la-documentation)
       - [Tests](#tests)
   - [Module 02 : CMS headless avec Symfony et Doctrine](#module-02--cms-headless-avec-symfony-et-doctrine)
@@ -200,20 +200,20 @@ Voici la structure finale du projet :
 
 ~~~bash
 # Lister les standards installés
-phpcs -i
-phpcs --standard=PSR12 src
+./bin/vendor/phpcs -i
+./bin/vendor/phpcs --standard=PSR12 src
 ~~~
 
 Puis, pour **corriger** les violations qui peuvent l'être de manière automatique :
 
 ~~~bash
-phpcbf --standard=PSR12 src
+./bin/vendor/phpcbf --standard=PSR12 src
 ~~~
 
 1. **Corriger** les autres manuellement.
-2. **Vérifier** jusqu'à ce que `phpcs` retourne un code égal à 0 (aucune erreur) : `echo $?`
+2. **Vérifier** jusqu'à ce que `phpcs` retourne un code égal à `0` (aucune erreur) : `echo $?`
 
-#### Utiliser le Linter/Analyseur statique phpStan
+#### Analyse statique avec phpStan
 
 ~~~bash
 ./vendor/bin/phpstan analyze -l8 src
