@@ -4,27 +4,49 @@
 
 - [Pratique : Projet fil rouge (mini CMS headless)](#pratique--projet-fil-rouge-mini-cms-headless)
   - [Spécifications](#spécifications)
-  - [Module 01](#module-01)
+  - [Prérequis](#prérequis)
+  - [Module 01 : PHP moderne](#module-01--php-moderne)
+    - [Spécifications à implémenter](#spécifications-à-implémenter)
     - [Partie 1 : *Vanilla* PHP](#partie-1--vanilla-php)
-    - [Partie 2 : migration vers du PHP *moderne* avec Autoloading et Composer](#partie-2--migration-vers-du-php-moderne-avec-autoloading-et-composer)
+    - [Partie 2 : migration vers du PHP *moderne* avec l'*autoloading* PSR-4 et Composer](#partie-2--migration-vers-du-php-moderne-avec-lautoloading-psr-4-et-composer)
     - [Partie 3 : Qualité et tests](#partie-3--qualité-et-tests)
       - [Appliquer les *coding standards* de Symfony](#appliquer-les-coding-standards-de-symfony)
       - [Utiliser le Linter/Analyseur statique phpStan](#utiliser-le-linteranalyseur-statique-phpstan)
       - [Générer la documentation](#générer-la-documentation)
       - [Tests](#tests)
-  - [Module 02](#module-02)
+  - [Module 02 : CMS headless avec Symfony et Doctrine](#module-02--cms-headless-avec-symfony-et-doctrine)
+    - [Spécifications à implémenter](#spécifications-à-implémenter-1)
 
 ## Spécifications
 
-- Le système est un mini *Content Managment System (CMS)*
-- Le système d'afficher une liste de publications au format HTML sur sa page d'accueil, présentée du plus récent au plus ancien.
-- Le système permet de configurer *le nombre de postes par page* (résultat paginé, cinq par défaut).
+Nous souhaitons concevoir et développer un service web de gestion de *contenus* (*Content Managment System (CMS)* headless). Le service permet de consulter et publier des articles et de garantir un *processus éditorial*.
 
-> Nous transformerons ce site en *service* web (API) au cours de la formation.
+Lorsqu'un article est rédigé il est à l'état de *brouillon* (*draft*). Une fois terminé, il passe dans un état *révision* et doit être validé par un *éditeur* avant d'être publié. Un *éditeur* peut modifier n'importe quel article, un auteur seulement les siens.
 
-## Module 01
+> On implémentera les spécifications de manière progressive au cours de la formation. Spécifications laissées incomplètes volontairement, ouvert aux suggestions.
+
+## Prérequis
+
+- PHP 8+
+- Composer
+- [cURL](https://curl.se/)
+- [jq](https://jqlang.org/)
+
+## Module 01 : PHP moderne
+
+### Spécifications à implémenter
+
+- Le système retourne une liste de publications au format `application+json` (mime-type) sur l'URL racine (`/`), avec un code status `200`.
+- La liste de publications est présentée par défaut de la plus récente à la plus ancienne.
+
+Bonus :
+
+- Le système permet de *paginer* la ressource *via* un argument d'URL `page` (ex: `?page=1`). Le nombre de publications par page est égal à 5 par défaut.
+- Le système *gère les erreurs* (ressource introuvable, query parameter incorrect, erreur interne) via des réponses 400, 404 et 500.
 
 ### Partie 1 : *Vanilla* PHP
+
+> Si on a le temps, sinon [utiliser directement Composer et l'autoloading PSR-4 (voir partie 2)](#partie-2--migration-vers-du-php-moderne-avec-lautoloading-psr-4-et-composer).
 
 1. **Préparer** le projet avec la structure suivante :
 
@@ -46,63 +68,102 @@ demo_autoloading/
       2. un **prénom** et un **nom**.
 
         Un `User` **peut être l'auteur·ice d'une ou plusieurs publications** (de type `Post`).
+
    2. `Post.php` définit une classe `Post`. Une publication (*post*) est définie par :
       1. un **identifiant unique** (`int`),
-      2. un **slug**,
+      2. un **slug** (identifiant alphanumérique en lowercase path d'URL),
       3. un **titre**,
-      4. une **date de publication** (de type [`DateTimeImmutable`](https://www.php.net/manual/fr/class.datetimeimmutable.php)),
-      5. l'**identifiant de son auteur·ice** (de type `User`).
+      4. un **body** (corps de l'article. On utilisera du *Lorem Ipsum*)
+      5. un **statut** (draft, pending ou published)
+      6. une **date de publication** (de type [`DateTimeImmutable`](https://www.php.net/manual/fr/class.datetimeimmutable.php)),
+      7. l'**identifiant de son auteur·ice** (de type `User`).
 
-Les identifiants des `User` et `Post` **commencent à 1 et doivent être incrémentés de manière automatique**.
+Les identifiants des `User` et `Post` **commencent à 1** et doivent être **incrémentés de manière automatique**.
 
 Les autres fichiers :
 
    1. Le fichier `index.php` est le **point d'entrée de l'application** (*core* et *controller*), produit la sortie,
-   2. Le fichier `config.php` contient des éléments de configuration du projet:
+   2. Le fichier `config.php` contient des éléments de configuration du projet :
       1. Définit une constante `ABS_PATH` égale à  `__DIR__ . '/'`. *Remarque : Cette constante vous sera utile pour importer vos scripts*;
       2. Définit une constante `POSTS_PER_PAGE` égale à `5`, indiquant **le nombre maximum de posts qui doivent être affichés** sur la page,
    3. Le fichier `db.php` simulera un accès à une source de données (base de données, service web, etc.). Il définit *deux* collections:
       1. `$users` : une collection de 2 users,
       2. `$posts` : une collection de 6 posts.
 
-À sa racine (`/`), le site web doit **produire une page HTML** affichant la liste des publications **du plus récent au plus ancien**, avec le **template HTML** suivant :
+~~~php
+/*fichier db.php*/
 
-~~~html
-...
-<h1> Dernières publications</h1>
-<ul>
-    <li>
-        <article id="{id article}">
-            <h2>{titre article}</h2>
-            <p>
-                <a href="/{slug}">Lire l'article </a>
-            </p>
-            <footer>
-                <p>
-                    Publié le <time datetime="{date publication au format d:m:Y H:i}">{date en français. Ex : 16 mai}</time> par {prénom auteur·ice} {nom auteur·ice}.
-                </p>
-            </footer>
-        </article>
-    </li>
+/* Liste des users en base */
+$users = [
+    new User("John", "Doe"),
+    new User("Jane", "Doe"),
+];
+
+/* Liste des posts en base */
+$posts = [
+    new Post("post-a", "Article A", new DateTimeImmutable("2026-11-01"), 1, "Lorem A"),
+    new Post("post-b", "Article B", new DateTimeImmutable("2026-11-02"), 2," Lorem B"),
+    new Post("post-c", "Article C", new DateTimeImmutable("2026-11-03"), 1," Lorem C"),
+    new Post("post-d", "Article D", new DateTimeImmutable("2026-11-04"), 2," Lorem D"),
+    new Post("post-e", "Article E", new DateTimeImmutable("2026-11-05"), 1," Lorem E"),
+    new Post("post-f", "Article F", new DateTimeImmutable("2026-11-06"), 2," Lorem F"),
+];
+
+~~~
+
+Contenu attendu suite à la requête `GET /` :
+
+~~~JSON
+{
+  "data": [
+    {
+      "id": 6,
+      "title": "Article F",
+      "slug": "post-f",
+      "url": "/post-f",
+      "date_publication": "2026-11-06T00:00:00+00:00",
+      "author": 2,
+      "body": " Lorem F"
+    },
     ...
-</ul>
-...
+    {
+      "id": 2,
+      "title": "Article B",
+      "slug": "post-b",
+      "url": "/post-b",
+      "date_publication": "2026-11-02T00:00:00+00:00",
+      "author": 2,
+      "body": " Lorem B"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "per_page": 5,
+    "total": 6,
+    "total_pages": 2
+  },
+  "links": {
+    "self": "?page=1",
+    "prev": null,
+    "next": "?page=2"
+  }
+}
 ~~~
 
 Pour trier les posts, **trouver** la fonction primitive PHP la plus adaptée [parmi cette liste](https://www.php.net/manual/en/array.sorting.php).
 
-> Les données dynamiques sont indiquées entre accolades. **Conseil** : pour la date en français, utiliser un formateur international de dates [`IntlDateFormatter`](https://www.php.net/manual/fr/intldateformatter.create.php)
+> Permet de (re)découvrir les primitives de PHP pour le web et la manipulation de document JSON : http_response_code(), header(), $_SERVER, $_GET, http_build_query(), json_encode(), filter_input(), etc.
 
-![bg right contain](./assets/pratique-resultat-siteweb-sans-autoloading.png)
+> **Conseil** : pour la date en français, utiliser un formateur international de dates [`IntlDateFormatter`](https://www.php.net/manual/fr/intldateformatter.create.php)
 
-2. **Servir** le projet **avec le serveur intégré de PHP** sur l'URL `localhost:5001`;
-3. **Tester** : `curl localhost:5001` ou [avec votre navigateur favori](http://localhost:5001). Que remarquez-vous sur la gestion des dépendances entre scripts ? Est-ce *simple* ? Est-ce *fun* ?
+1. **Servir** le projet **avec le serveur intégré de PHP** sur l'URL `localhost:5001`;
+2. **Tester** : `curl -w '%{http_code}\n' localhost:5001 | jq`, `curl -w '%{http_code}\n' localhost:5001?page=2 | jq`, `curl -w '%{http_code}\n' localhost:5001/wrong-url | jq` ou [avec votre navigateur favori](http://localhost:5001). Que remarquez-vous sur la gestion des dépendances entre scripts ? Est-ce *simple* ? Est-ce *fun* ?
 
 > L'*autoloading* a pour but de **régler tous ces problèmes**, une bonne fois pour toutes, *pour toujours* !
 
 > [Accéder à/Télécharger une proposition commentée](https://github.com/paul-schuhm/eni-service-symfony-services-web/tree/main/demos/composer-autoloading/cms_sans_autoloading)
 
-### Partie 2 : migration vers du PHP *moderne* avec Autoloading et Composer
+### Partie 2 : migration vers du PHP *moderne* avec l'*autoloading* PSR-4 et Composer
 
 1. **Refactoriser** le projet afin qu'il utilise **l'*autoloading* PSR-4 et le gestionnaire de dépendances Composer** :
    1. Initialiser le projet avec `composer init`;
@@ -117,7 +178,7 @@ Voici la structure finale du projet :
 ~~~bash
 ├── composer.json
 ├── db.php
-├── index.php
+├── index.php (front controller, point d'entrée de l'application)
 ├── README.md
 ├── src
 │   ├── config.php
@@ -129,9 +190,11 @@ Voici la structure finale du projet :
 
 2. **Installer** [le composant var_dumper](https://symfony.com/doc/current/components/var_dumper.html)
 3. L'**utiliser** dans `index.php` pour afficher la collection de posts.
-4. **Créer** un fichier `.gitignore` correcte pour versionner le projet.
+4. **Créer** un fichier `.gitignore` correctement configuré pour versionner le projet.
 
 ### Partie 3 : Qualité et tests
+
+> Si on a le temps
 
 #### Appliquer les *coding standards* de Symfony
 
@@ -203,6 +266,6 @@ final class PostTest extends TestCase
 echo $?
 ~~~
 
-## Module 02
+## Module 02 : CMS headless avec Symfony et Doctrine
 
-<!-- a venir... -->
+### Spécifications à implémenter
