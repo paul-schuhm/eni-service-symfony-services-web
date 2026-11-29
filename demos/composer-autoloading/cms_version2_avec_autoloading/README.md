@@ -19,7 +19,7 @@ Un petit projet de service web fournissant une liste de publications et des info
 - une pagination des résultats (important sur une ressource *collection*, nous y reviendrons) et une gestion des exceptions;
 - une implémentation minimale du protocole HTTP (header et code status)
 - **Composer et l'autoloading PSR-4**;
-- le **formateur** PHP_CodeSniffer (phpcs et phpcbf) avec les codings standard PSR12;
+- le **formateur** PHP_CodeSniffer (`phpcs` et `phpcbf`) avec les *codings standard PSR12*;
 - l'**analyseur statique** phpStan;
 - des tests unitaires avec PHPUnit;
 - les *Docblocks* et PHP Documentor pour générer sa doc de référence.
@@ -32,7 +32,7 @@ Le format du message retourné par le service laisse encore à désirer et sembl
 
 ~~~bash
 composer install
-php -S localhost:5001 -t demo_autoloading
+php -S localhost:5001
 ~~~
 
 ~~~bash
@@ -70,3 +70,4 @@ docker run --rm -v "$(pwd):/data" phpdoc/phpdoc:3 -d src -t docs
 - [Composer : Basic Usage](https://getcomposer.org/doc/01-basic-usage.md), documentation officielle de Composer
 - [PSR-4: Autoloader](https://www.php-fig.org/psr/psr-4/), publié par PHP-FIG
 - [The VarDumper Component](https://packagist.org/packages/symfony/var-dumper), composant développé par Symfony
+- [jq](https://jqlang.org/), *sed* for json

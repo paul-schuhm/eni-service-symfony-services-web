@@ -18,10 +18,10 @@ $users = [
  * Liste des posts en base
  */
 $posts = [
-    new Post("post-a", "Article A", new DateTimeImmutable("2026-11-01"), 1),
-    new Post("post-b", "Article B", new DateTimeImmutable("2026-11-02"), 2),
-    new Post("post-c", "Article C", new DateTimeImmutable("2026-11-03"), 1),
-    new Post("post-d", "Article D", new DateTimeImmutable("2026-11-04"), 2),
-    new Post("post-e", "Article E", new DateTimeImmutable("2026-11-05"), 1),
-    new Post("post-f", "Article F", new DateTimeImmutable("2026-11-06"), 2)
+    new Post("post-a", "Article A", new DateTimeImmutable("2026-11-01"), 1, "Lorem A"),
+    new Post("post-b", "Article B", new DateTimeImmutable("2026-11-02"), 2," Lorem B"),
+    new Post("post-c", "Article C", new DateTimeImmutable("2026-11-03"), 1," Lorem C"),
+    new Post("post-d", "Article D", new DateTimeImmutable("2026-11-04"), 2," Lorem D"),
+    new Post("post-e", "Article E", new DateTimeImmutable("2026-11-05"), 1," Lorem E"),
+    new Post("post-f", "Article F", new DateTimeImmutable("2026-11-06"), 2," Lorem F"),
 ];

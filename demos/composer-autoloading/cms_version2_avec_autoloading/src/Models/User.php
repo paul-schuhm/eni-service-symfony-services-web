@@ -2,7 +2,9 @@
 
 namespace Ps\App\Models;
 
-use JsonSerializable; // import de la classe globale (@see https://www.php.net/manual/en/class.jsonserializable.php)
+use JsonSerializable;
+
+// import de la classe globale (@see https://www.php.net/manual/en/class.jsonserializable.php)
 
 class User implements JsonSerializable
 {
@@ -21,7 +23,10 @@ class User implements JsonSerializable
         $this->id = $id ?? self::$last_id;
         self::$last_id++;
     }
-    
+
+    /**
+    * @return array<string, int|string> $items
+    */
     public function jsonSerialize(): array
     {
         return [
