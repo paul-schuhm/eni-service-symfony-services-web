@@ -19,11 +19,13 @@
 
 ## Spécifications
 
-Nous souhaitons concevoir et développer un service web de gestion de *contenus* (*Content Managment System (CMS)* headless). Le service permet de consulter et publier des articles et de garantir un *processus éditorial*.
+Nous souhaitons concevoir et développer un service web de gestion de *contenus* (*Content Managment System (CMS)* headless).
 
-Lorsqu'un article est rédigé il est à l'état de *brouillon* (*draft*). Une fois terminé, il passe dans un état *révision* et doit être validé par un *éditeur* avant d'être publié. Un *éditeur* peut modifier n'importe quel article, un auteur seulement les siens.
+Le service permet au public de consulter les articles et aux membres de la rédaction de publier des articles tout en garantissant un *processus éditorial*.
 
-> On implémentera les spécifications de manière progressive au cours de la formation. Spécifications laissées incomplètes volontairement, ouvert aux suggestions.
+Le *processus éditorial* est le suivant : lorsqu'un·e auteur·ice rédige un article il est à l'état de *brouillon* (*draft*). Une fois terminé, l'article passe dans un état *révision* (*pending*) et doit être validé par un·e *éditeur·ice* avant d'être publié. Un·e *éditeur·ice* peut modifier n'importe quel article, un·e auteur·ice ne peut modifier que ses propres articles.
+
+> On implémentera les spécifications de manière progressive au cours de la formation. Spécifications laissées incomplètes volontairement, ouvert aux suggestions !
 
 ## Prérequis
 
@@ -259,7 +261,7 @@ final class PostTest extends TestCase
 }
 ~~~
 
-**Lancer** les tests :
+**Lancer** le test :
 
 ~~~bash
 ./vendor/bin/phpunit --testdox tests
@@ -269,3 +271,11 @@ echo $?
 ## Module 02 : CMS headless avec Symfony et Doctrine
 
 ### Spécifications à implémenter
+
+- Le système retourne une liste de publications au format `application+json` (mime-type) sur l'URL racine (`/`), avec un code status `200`.
+- La liste de publications est présentée par défaut de la plus récente à la plus ancienne.
+- Le système permet de :
+  - *paginer* la ressource *via* un argument d'URL `page` (ex: `?page=1`). Le nombre de publications par page est égal à 5 par défaut.
+  - *filtrer* les posts par année
+- Le système *gère les erreurs* (ressource introuvable, query parameter incorrect, erreur interne) via des réponses 400, 404 et 500.
+- Le système implémente le processus éditorial
