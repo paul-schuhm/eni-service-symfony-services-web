@@ -6,7 +6,7 @@
   - [Clients HTTP](#clients-http)
   - [Bibliographie](#bibliographie)
     - [PHP/Symfony/Doctrine](#phpsymfonydoctrine)
-    - [Veille](#veille)
+      - [Faire de la veille](#faire-de-la-veille)
       - [Symfony](#symfony)
       - [ORM et Doctrine (et critique des ORMs)](#orm-et-doctrine-et-critique-des-orms)
       - [Ouvrages recommandés](#ouvrages-recommandés)
@@ -38,7 +38,7 @@
 
 ### PHP/Symfony/Doctrine
 
-### Veille
+#### Faire de la veille
 
 - [Dépôt dédié à la veille sur PHP](https://github.com/paul-schuhm/veille-php), canaux à suivre, cycles de conférences, etc.
 - [PHP.Watch](https://php.watch/), PHP News, Articles, Upcoming Changes, and more
