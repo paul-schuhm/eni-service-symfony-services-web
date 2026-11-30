@@ -5,11 +5,12 @@
   - [Module 01 : PHP, POO, autoloading avec Composer/PSR-4](#module-01--php-poo-autoloading-avec-composerpsr-4)
   - [Bibliographie](#bibliographie)
     - [PHP/Symfony/Doctrine](#phpsymfonydoctrine)
-      - [Sur le web](#sur-le-web)
+    - [Veille](#veille)
+      - [Symfony](#symfony)
       - [ORM et Doctrine (et critique des ORMs)](#orm-et-doctrine-et-critique-des-orms)
       - [Ouvrages recommandés](#ouvrages-recommandés)
     - [Services web/ROA/RESTful et design](#services-webroarestful-et-design)
-      - [Sur le web](#sur-le-web-1)
+      - [Sur le web](#sur-le-web)
       - [Conférences](#conférences)
       - [Ouvrages recommandés](#ouvrages-recommandés-1)
 
@@ -19,6 +20,7 @@
 
 ## Module 01 : PHP, POO, autoloading avec Composer/PSR-4
 
+- [Accéder à une fiche d'exercices de POO PHP](./exercices-poo.md) pour pratiquer.
 - [Accéder à des démos ciblées sur la POO en PHP](demos/poo/)
 - [Parties 1, 2 et 3 : implémentation *vanilla* PHP sans et avec l'autoloading](demos/composer-autoloading/) et l'usage des outils de qualité de code
 
@@ -26,10 +28,17 @@
 
 ### PHP/Symfony/Doctrine
 
-#### Sur le web
+### Veille
+
+- [Dépôt dédié à la veille sur PHP](https://github.com/paul-schuhm/veille-php)
+- [Blog des Tilleuls.coop](https://les-tilleuls.coop/blog)
+- [Blog de Fabien Potencier](https://fabien.potencier.org/);
+- [Blog de Symfony (flux RSS)](https://feeds.feedburner.com/symfony/blog)
+- [PHPWeekly](https://www.phpweekly.com/), newsletter hebdomadaire sur l'écosystème PHP (engine, frameworks dont Symfony, articles, conférences)
+
+#### Symfony
 
 - [Symfony Docs](https://symfony.com/doc/current/index.html): *What else ?*
-- [Blog de Fabien Potencier](https://fabien.potencier.org/);
 
 #### ORM et Doctrine (et critique des ORMs)
 
@@ -51,11 +60,30 @@
 
 #### Sur le web
 
+- [REST APIs must be hypertext-driven](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven), billet de blog de Roy T. Fiedling très intéressant sur le fait qu'une API RESTful *doit* être orientée *hypertexte* (ou de manière générale *hypermédias*)
 - [Architectural Styles and the Design of Network-based Software Architectures](https://ics.uci.edu/~fielding/pubs/dissertation/top.htm), la thèse de Roy Fielding;
 - [The Vision of Kay and Fielding: Growable Systems that Last for Decades](https://www.devx.com/enterprise-zone/the-vision-of-kay-and-fielding-growable-systems-that-last-for-decades/), le rapprochement entre la vision des systèmes de Fiedling, "père" des contraintes REST, et Alan Kay, "père" de la programmation orientée objet.
+- [W3C: Architecture of the World Wide Web, Volume One](https://www.w3.org/TR/2004/REC-webarch-20041215/), écrit par le *W3C Technical Architecture Group*: Tim Berners-Lee (co-Chair, W3C), Tim Bray (Antarctica Systems), Dan Connolly (W3C) et *al.*. Une *bible* sur l'architecture du web
+- [Welcome to the REST CookBook](https://restcookbook.com/), portail sur différents aspects de REST, *How to do stuff RESTful*
+- [Fielding, Roy Thomas. Architectural Styles and the Design of Network-based Software Architectures. Doctoral dissertation, University of California, Irvine, 2000.](https://ics.uci.edu/~fielding/pubs/dissertation/fielding_dissertation.pdf), la thèse de Roy qui a "coin" le terme *REST*. La thèse de Roy Fielding sur l'architecture logicielle distribuée et comment construire et faire évoluer des grands systèmes complexes. [Voir la traduction Chapitre 5 sur REST en français](http://opikanoba.org/tr/fielding/rest/) par exemple
+- [Zalando RESTful API and Event Guidelines](https://opensource.zalando.com/restful-api-guidelines/#), guide sur ce que votre API doit, devrait ou pourrait faire (must, should, may). Pour vous aider à placer le marqueur sans renoncer à construire un système hypermédia 
+
 
 #### Conférences
 
+
+- [Boostez vos applications avec HTTP/2 - Kévin Dunglas - Forum PHP 2018 ](https://www.youtube.com/watch?v=av9Z7NqMxFs&list=PLS3XEhTy6-Ale8Et6pxRR2I3LYNt8-rX3&index=16)
+- [Performance Optimization - Fabien Potencier - PHP Tour 2016](https://www.youtube.com/watch?v=VuwyY_akLMA&list=PLS3XEhTy6-Ale8Et6pxRR2I3LYNt8-rX3&index=53)
 - [La clean architecture : pourquoi ? Comment ? Pour qui ? - Nicolas DE BOOSE - AFUP Day 2020 Lille (fr)](https://www.youtube.com/watch?v=LTxJFQ6xmzM&list=PLS3XEhTy6-Ale8Et6pxRR2I3LYNt8-rX3&index=114), excellente présentation, comment faire évoluer le pattern MVC vers l'architecture hexagonale pour réduire les couplages entre les différents composants du système
+- [Alan Kay - The computer revolution hasnt happened yet (1997)](https://www.youtube.com/watch?v=oKg1hTOQXoY), conférence d'Alan Kay lors de l'[OOPLSA](https://fr.wikipedia.org/wiki/OOPSLA) 1997 à Atlanta. Sur le design de systèmes complexes qui durent dans le temps et l'ambition initiale de la programmation "orientée objet" (ou processus). Remarquez la ressemblance entre les *objets* de Kay et le réseau de services RESTful de Fielding.
 
 #### Ouvrages recommandés
+
+<img src="./assets/RESTful Web Services.jpeg" height=200><img src="./assets/restful-wep-api.png" height=200><img src="./assets/recipes.png" height=200>
+
+- [RESTful Web Services](https://learning.oreilly.com/library/view/restful-web-services/9780596529260/), de Leonard Richardson, Sam Ruby, O'Reilly, 2007 **S'il y a un livre à lire/étudier/feuilleter/avoir c'est celui-ci, must have**. Il commence à dater mais reste très profond et intéressant. Ce livre est passé sous licence Creative Commons dans le cadre du projet [O'Reilly Open Books](https://www.oreilly.com/openbook/). [Accéder à la version en ligne/PDF gratuite](http://restfulwebapis.org/rws.html) **LP++**
+- [RESTful Web APIs](https://learning.oreilly.com/library/view/restful-web-apis/9781449359713/), de Leonard Richardson, Mike Amundsen, Sam Ruby, O'Reilly, 2013. Une version actualisée, rafraîchie de *RESTful Web Services*; **LP++**
+- [REST API Design Rulebook](https://learning.oreilly.com/library/view/rest-api-design/9781449317904/), de Mark Masse, O'Reilly, 2011. **LI+** 
+- [RESTful Web API Patterns and Practices Cookbook](https://www.oreilly.com/library/view/restful-web-api/9781098106737/), de Mike Amundsen, O'Reilly, 2022. Introduction un peu plus obscure, synthétique (mais intéressante !) que les livres de Richardson et al., se concentre sur les problèmes/solutions (comme son titre l'indique). *Très précieux pour mettre en application* ce que l'on a appris de Richardson, sur des cas concrets, complexes et réels. **LP+**;
+- [RESTful Web Clients](https://www.oreilly.com/library/view/restful-web-clients/9781491921890/), de Mike Amundsen, O'Reilly, 2017. **LE++**
+- [Bien architecturer une application REST](https://www.eyrolles.com/Informatique/Livre/bien-architecturer-une-application-rest-9782212850154/), par Olivier Gutknecht, avec la contribution de Jean Zundel, Eyrolles, 2009
