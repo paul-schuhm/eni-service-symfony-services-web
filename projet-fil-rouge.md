@@ -76,11 +76,11 @@ demo_autoloading/
       2. un **slug** (identifiant alphanumérique en lowercase path d'URL),
       3. un **titre**,
       4. un **body** (corps de l'article. On utilisera du *Lorem Ipsum*)
-      5. un **statut** (draft, pending ou published)
+      5. un **statut** (`draft`, `pending` ou `published`)
       6. une **date de publication** (de type [`DateTimeImmutable`](https://www.php.net/manual/fr/class.datetimeimmutable.php)),
       7. l'**identifiant de son auteur·ice** (de type `User`).
 
-Les identifiants des `User` et `Post` **commencent à 1** et doivent être **incrémentés de manière automatique**.
+Les identifiants **commencent à 1** et doivent être **incrémentés de manière automatique**.
 
 Les autres fichiers :
 
@@ -272,34 +272,52 @@ echo $?
 
 ### Spécifications à implémenter
 
-- Le système retourne une liste de publications au format `application+json` (mime-type) sur l'URL racine (`/`), avec un code status `200`;
-- La liste de publications est présentée par défaut de la plus récente à la plus ancienne;
-- Le système permet de :
-  - *paginer* la ressource *via* un argument d'URL `page` (ex: `?page=1`). Le nombre de publications par page est égal à 5 par défaut,
-  - *filtrer* les posts par année;
-- Le système *gère les erreurs* (ressource introuvable, *query parameter* incorrect, erreur interne) *via* des réponses 400, 404 et 500;
-- Le système implémente une *partie* du processus éditorial : un article doit passer de l'état brouillon (*draft*), à révision (*pending*) à publié (*published*) avant d'être exposé comme une ressource.
+> On fera ce qu'on pourra ! Mais au moins nous avons des spécifications sur lesquelles échanger.
+
+1. Le système retourne une liste de *publications* au format `application+json` (mime-type) sur l'URL racine (`/`), avec un code status `200`;
+2. La liste de *publications* est présentée par défaut de la plus récente à la plus ancienne;
+3. Le système permet de *paginer* la ressource *via* un argument d'URL `page` (ex: `?page=1`). Le nombre de *publications* par page est égal à 5 par défaut,
+4. Le système permet de *créer* un nouvel article (dans l'état *draft*);
+5. Un article publié a obligatoirement tous ses attributs *valués* et *validés*;
+6. Un article dans l'état brouillon (`draft`) doit obligatoirement posséder un titre et l'identifiant de son auteur·ice. La date de publication, le body, son id et son slug peuvent être indéfinis.
+7. Les transitions d'états autorisées d'un article :
+
+- draft vers pending
+- pending vers published
+
+8. Le système implémente une *partie* du processus éditorial : un article doit passer de l'état brouillon (*draft*), à révision (*pending*) à publié (*published*) avant d'être exposé comme une ressource.
+9. Le système *gère les erreurs* (*query parameter* incorrect, ressource introuvable, erreur interne) *via* des réponses 400, 404 et 500;
 
 > Dans un premier temps on laissera de côté les contraintes liées à l'authentification et aux permissions. Abordées au module 5 dédiée à la sécurité.
 
-<!-- 
+1. **Créer** un contrôleur `PostController` et configurer la route `GET /posts`. Retourner une réponse au format JSON contenant un tableau vide pour le moment sous la clef `posts`.
+2. **Créer** un service `PostService` (temporaire). En attendant d'intégrer une base de données, il nous fournira les données suivantes sur les posts :
 
-Commencer simple par le contrôleur de Post et /posts et query param
-
-Créer controleur Post
-Créer un service qui fournira les données (abstraction) sous forme tableau associatif, on remplacera par la bdd apres.
-~~~
+~~~php
 $posts = [
-            ['slug' => 'post-a', 'title' => 'Article A', 'date_publication' => '2026-11-01', 'author' => 1, 'body' => 'Lorem A'],
-            ['slug' => 'post-b', 'title' => 'Article B', 'date_publication' => '2026-11-02', 'author' => 2, 'body' => 'Lorem B'],
-            ['slug' => 'post-c', 'title' => 'Article C', 'date_publication' => '2026-11-03', 'author' => 1, 'body' => 'Lorem C'],
-            ['slug' => 'post-d', 'title' => 'Article D', 'date_publication' => '2026-11-04', 'author' => 2, 'body' => 'Lorem D'],
-            ['slug' => 'post-e', 'title' => 'Article E', 'date_publication' => '2026-11-05', 'author' => 1, 'body' => 'Lorem E'],
-            ['slug' => 'post-f', 'title' => 'Article F', 'date_publication' => '2026-11-06', 'author' => 2, 'body' => 'Lorem F'],
+            ['slug' => 'post-a', 'title' => 'Article A', 'date_publication' => '2026-11-01', 'author' => 1, 'body' => 'Lorem A', 'status' => 'published'],
+            ['slug' => 'post-b', 'title' => 'Article B', 'date_publication' => '2026-11-02', 'author' => 2, 'body' => 'Lorem B', 'status' => 'published'],
+            ['slug' => 'post-c', 'title' => 'Article C', 'date_publication' => '2026-11-03', 'author' => 1, 'body' => 'Lorem C', 'status' => 'published'],
+            ['slug' => 'post-d', 'title' => 'Article D', 'date_publication' => '2026-11-04', 'author' => 2, 'body' => 'Lorem D', 'status' => 'published'],
+            ['slug' => 'post-e', 'title' => 'Article E', 'date_publication' => '2026-11-05', 'author' => 1, 'body' => 'Lorem E', 'status' => 'published'],
+            ['slug' => 'post-f', 'title' => 'Article F', 'date_publication' => '2026-11-06', 'author' => 2, 'body' => 'Lorem F', 'status' => 'published'],
+            ['slug' => 'post-f', 'title' => 'Article F', 'date_publication' => NULL, 'author' => 2, 'body' => NULL, 'status' => 'draft'],
+            // Un post invalide selon nos règles métier
+            ['slug' => 'post-g', 'title' => NULL, 'date_publication' => NULL, 'author' => NULL, 'body' => NULL, 'status' => 'published'],
         ];
 ~~~
 
-Check auto wiring (injectable)
+> On le remplacera ensuite par la base de données et les Entités Doctrine.
+
+3. A l'aide de la console, **vérifier** que le service `PostService` est bien injectable (*autowired*).
+4. **Créer** une classe `Post` dans le domaine (*model*). **Utiliser** cette classe pour *mapper* les données fournies par le service à une instance du métier (*Entité*).
+5. Pour définir les états d'un article, [**créer** un Backed Enum `PostStatus`](https://www.php.net/manual/fr/language.enumerations.backed.php)
+6. Un article doit être dans un état *valide* avant toute utilisation. Pour cela, nous allons utiliser [les contraintes du composant `Validator` Symfony](https://symfony.com/doc/current/validation.html#constraints) (approche déclarative) sur la classe `Post` afin de *garantir* un bon comportement du système.
+
+> On placera la logique de transitions d'états par un [Workflow Symfony](https://symfony.com/doc/current/workflow.html) si on a le temps
+<!-- 
+
+Commencer simple par le contrôleur de Post et /posts et query param
 
 php bin/console debug:autowiring post --all
 
@@ -308,10 +326,5 @@ php bin/console debug:route
 
 curl https://127.0.0.1:8001/posts | jq
 
-
 Ensuite faire le travail de design pour le processus éditorial (les ressources, URL, représentations). Pour l'instant on retourne du json avec data seulement et qq métadonnées one ne soucie par des réponses.
-
-
-On laisse de côté authentification et autorisation on verra ca au module 5 (firewall, jwt)
-
  -->
