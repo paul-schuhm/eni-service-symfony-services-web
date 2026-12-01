@@ -16,6 +16,8 @@
       - [Tests](#tests)
   - [Module 02 : CMS headless avec Symfony et Doctrine](#module-02--cms-headless-avec-symfony-et-doctrine)
     - [Spécifications à implémenter](#spécifications-à-implémenter-1)
+    - [Partie 1 : Contrôleurs, routing, sérialization, validation et services](#partie-1--contrôleurs-routing-sérialization-validation-et-services)
+    - [Partie 2 : Mise en place de la base de données et des entités Doctrine](#partie-2--mise-en-place-de-la-base-de-données-et-des-entités-doctrine)
 
 ## Spécifications
 
@@ -41,7 +43,7 @@ Le *processus éditorial* est le suivant : lorsqu'un·e auteur·ice rédige un a
 - Le système retourne une liste de publications au format `application+json` (mime-type) sur l'URL racine (`/`), avec un code status `200`.
 - La liste de publications est présentée par défaut de la plus récente à la plus ancienne.
 
-Bonus :
+*Bonus* :
 
 - Le système permet de *paginer* la ressource *via* un argument d'URL `page` (ex: `?page=1`). Le nombre de publications par page est égal à 5 par défaut.
 - Le système *gère les erreurs* (ressource introuvable, query parameter incorrect, erreur interne) via des réponses 400, 404 et 500.
@@ -73,12 +75,12 @@ demo_autoloading/
 
    2. `Post.php` définit une classe `Post`. Une publication (*post*) est définie par :
       1. un **identifiant unique** (`int`),
-      2. un **slug** (identifiant alphanumérique en lowercase path d'URL),
-      3. un **titre**,
-      4. un **body** (corps de l'article. On utilisera du *Lorem Ipsum*)
-      5. un **statut** (`draft`, `pending` ou `published`)
-      6. une **date de publication** (de type [`DateTimeImmutable`](https://www.php.net/manual/fr/class.datetimeimmutable.php)),
-      7. l'**identifiant de son auteur·ice** (de type `User`).
+      2. l'**identifiant de son auteur·ice** (de type `User`).
+      3. un **slug** (identifiant alphanumérique en lowercase path d'URL),
+      4. un **titre**,
+      5. un **body** (corps de l'article. On utilisera du *Lorem Ipsum*)
+      6. un **statut** (`draft`, `pending` ou `published`)
+      7. une **date de publication** (de type [`DateTimeImmutable`](https://www.php.net/manual/fr/class.datetimeimmutable.php)),
 
 Les identifiants **commencent à 1** et doivent être **incrémentés de manière automatique**.
 
@@ -282,13 +284,15 @@ echo $?
 6. Un article dans l'état brouillon (`draft`) doit obligatoirement posséder un titre et l'identifiant de son auteur·ice. La date de publication, le body, son id et son slug peuvent être indéfinis.
 7. Les transitions d'états autorisées d'un article :
 
-- draft vers pending
-- pending vers published
+- `draft` vers `pending`
+- `pending` vers `published`
 
 8. Le système implémente une *partie* du processus éditorial : un article doit passer de l'état brouillon (*draft*), à révision (*pending*) à publié (*published*) avant d'être exposé comme une ressource.
-9. Le système *gère les erreurs* (*query parameter* incorrect, ressource introuvable, erreur interne) *via* des réponses 400, 404 et 500;
+9. Le système *gère les erreurs* (*query parameter* incorrect, ressource introuvable, erreur interne, etc.) *via* des réponses réponses appropriées `400`, `404` et `500`;
 
 > Dans un premier temps on laissera de côté les contraintes liées à l'authentification et aux permissions. Abordées au module 5 dédiée à la sécurité.
+
+### Partie 1 : Contrôleurs, routing, sérialization, validation et services
 
 1. **Créer** un contrôleur `PostController` et configurer la route `GET /posts`. Retourner une réponse au format JSON contenant un tableau vide pour le moment sous la clef `posts`.
 2. **Créer** un service `PostService` (temporaire). En attendant d'intégrer une base de données, il nous fournira les données suivantes sur les posts :
@@ -315,6 +319,10 @@ $posts = [
 6. Un article doit être dans un état *valide* avant toute utilisation. Pour cela, nous allons utiliser [les contraintes du composant `Validator` Symfony](https://symfony.com/doc/current/validation.html#constraints) (approche déclarative) sur la classe `Post` afin de *garantir* un bon comportement du système.
 
 > On placera la logique de transitions d'états par un [Workflow Symfony](https://symfony.com/doc/current/workflow.html) si on a le temps
+
+
+### Partie 2 : Mise en place de la base de données et des entités Doctrine
+
 <!-- 
 
 Commencer simple par le contrôleur de Post et /posts et query param
