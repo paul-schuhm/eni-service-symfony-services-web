@@ -1,0 +1,17 @@
+{
+    "name": "paul/moderne",
+    "autoload": {
+        "psr-4": {
+            "ACDL\\App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "p schuhmacher",
+            "email": "contact@pschuhmacher.com"
+        }
+    ],
+    "require": {
+        "symfony/var-dumper": "^8.2"
+    }
+}
