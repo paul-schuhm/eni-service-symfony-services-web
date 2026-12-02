@@ -43,7 +43,7 @@ echo NB_POSTS_PER_PAGE % 2 == 0 ? "paire" : "impaire";
 
 //Opérateur comparaison
 printf("Opérateurs de comparaison: \n");
-echo 1 == "1" ? "oui" : "non" ; //comparaison par valeur uniquement (comparaison lâche)
+echo 1 == "1" ? "oui" : "non"; //comparaison par valeur uniquement (comparaison lâche)
 echo 1 === "1" ? "oui" : "non"; //comparaison par valeur ET par type
 
 printf("\nBoucles (itérer sur une collection)\n");
@@ -51,19 +51,17 @@ printf("\nBoucles (itérer sur une collection)\n");
 $colors = ["red", "blue", 'green'];
 
 //Itérer sur un tableau (syntaxe 'C')
-for($i = 0; $i < count($colors); $i++){
+for ($i = 0; $i < count($colors); $i++) {
     //Accéder à l'élément $i de $colors: colors[$i]
     echo "index: {$i} : {$colors[$i]}" . PHP_EOL;
 }
 
 //foreach
-foreach($colors as $color){
+foreach ($colors as $color) {
     echo "$color\n";
 }
 //foreach avec index
-foreach($colors as $index => $color){
+foreach ($colors as $index => $color) {
     echo "index: colors[{$index}] est égal à {$color}" . PHP_EOL;
 }
 
-//Tableau associatif (map)
-//Fonctions
