@@ -2,12 +2,17 @@
 
 namespace App\Controller;
 
+
 use Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Dto\RandomNumberQuery;
+use App\Service\RandomNumberService;
 
 class RandomNumberController extends AbstractController
 {
@@ -26,40 +31,17 @@ class RandomNumberController extends AbstractController
         requirements: ['type' => 'int|float'],
     )]
     public function randomNumbers(
-        string $type = 'type',
-        #[MapQueryParameter] ?int $min = 0,
-        #[MapQueryParameter] ?int $max = 100,
+        #[MapQueryString(validationFailedStatusCode: Response::HTTP_UNPROCESSABLE_ENTITY)]
+        RandomNumberQuery $query,
+        //On a déplacé toute notre logique métier dans un service
+        //Le controleur l'instancie et l'utilise pour construire la réponse (orchestre)
+        RandomNumberService $randomNumberService,
+        string $type = 'int',
     ): JsonResponse {
-
-        $randomizer = new \Random\Randomizer();
-        $randomNumber = NULL;
-
-        /**
-         * Problèmes possibles :
-         * - Si c'est un float, il faut extraire de request->query une valeur de type float
-         * - min <= max !
-         * - min et max soient des valeurs entières ou flottantes (numbers)
-         */
-
-        //Récupère query parameter (ex: random-numbers?min=1)
-        //sur l'objet Request
-        // $min = $request->query->getInt('min');
-        // $max = $request->query->getInt('max');
-
-        switch ($type) {
-            case 'int':
-                $randomNumber = $randomizer->getInt($min, $max);
-                break;
-            case 'float':
-                $randomNumber = $randomizer->getFloat($min, $max);
-                break;
-            default:
-                throw new Exception("Unkown random number 'type' requested. Should not happen");
-        }
 
         return $this->json(
             [
-                'data' => $randomNumber,
+                'data' => $randomNumberService->randomNumbers(),
             ]
         );
     }
