@@ -3,12 +3,9 @@
 namespace App\Controller;
 
 
-use Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Dto\RandomNumberQuery;
@@ -41,7 +38,11 @@ class RandomNumberController extends AbstractController
 
         return $this->json(
             [
-                'data' => $randomNumberService->randomNumbers(),
+                'data' => $randomNumberService->randomNumbers(
+                    new \Random\Randomizer(),
+                    $query,
+                    $type
+                )
             ]
         );
     }

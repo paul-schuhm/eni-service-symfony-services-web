@@ -2,6 +2,7 @@
 
 namespace App\Service;
 
+use App\Dto\RandomNumberQuery;
 use Exception;
 
 /**
@@ -10,14 +11,9 @@ use Exception;
  */
 readonly class RandomNumberService
 {
-
     public function __construct(
-        public \Random\Randomizer $randomizer,
-        public string $type,
-        public float $min,
-        public float $max,
-        public int $quantity
-    ) {}
+    ) {
+    }
 
     /**
      * Retourne une séquence de 'quantity' nombre aléatoires de type int ou float,
@@ -26,29 +22,29 @@ readonly class RandomNumberService
      * @throws Exception Si le type demandé n'est pas connu
      * @return array Une série de valeurs aléatoires
      */
-    public function randomNumbers(): array
+    public function randomNumbers(\Random\Randomizer $randomizer, RandomNumberQuery $query, string $type): array
     {
         $result = [];
 
         //Fonction de génération de nombres aléatoires
         $rand = NULL;
 
-        switch ($this->type) {
+        switch ($type) {
             case 'int':
-                $rand = function () {
-                    return $this->randomizer->getInt($this->min, $this->max);
+                $rand = function () use ($query, $randomizer) {
+                    return $randomizer->getInt($query->min, $query->max);
                 };
                 break;
             case 'float':
-                $rand = function () {
-                    return $this->randomizer->getFloat($this->min, $this->max);
+                $rand = function () use ($query, $randomizer) {
+                    return $randomizer->getFloat($query->min, $query->max);
                 };
                 break;
             default:
                 throw new Exception("Unkown random number 'type' requested. Should not happen");
         }
 
-        for ($i = 0; $i < $this->quantity; $i++) {
+        for ($i = 0; $i < $query->quantity; $i++) {
             $result[] = $rand();
         }
 
