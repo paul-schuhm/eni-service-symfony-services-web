@@ -13,8 +13,7 @@ use Exception;
 readonly class RandomNumberService
 {
     public function __construct(
-        public MessageGenerator $messageGenerator,
-        public string $adminEmail
+        public \Random\Randomizer $randomizer
     ) {}
 
     /**
@@ -24,25 +23,22 @@ readonly class RandomNumberService
      * @throws Exception Si le type demandé n'est pas connu
      * @return array Une série de valeurs aléatoires
      */
-    public function randomNumbers(\Random\Randomizer $randomizer, RandomNumberQuery $query, string $type): array
+    public function randomNumbers(RandomNumberQuery $query, string $type): array
     {
         $result = [];
-
-        var_dump($this->adminEmail);
-        die;
 
         //Fonction de génération de nombres aléatoires
         $rand = NULL;
 
         switch ($type) {
             case 'int':
-                $rand = function () use ($query, $randomizer) {
-                    return $randomizer->getInt($query->min, $query->max);
+                $rand = function () use ($query) {
+                    return $this->randomizer->getInt($query->min, $query->max);
                 };
                 break;
             case 'float':
-                $rand = function () use ($query, $randomizer) {
-                    return $randomizer->getFloat($query->min, $query->max);
+                $rand = function () use ($query) {
+                    return $this->randomizer->getFloat($query->min, $query->max);
                 };
                 break;
             default:

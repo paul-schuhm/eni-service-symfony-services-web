@@ -39,7 +39,6 @@ class RandomNumberController extends AbstractController
         return $this->json(
             [
                 'data' => $randomNumberService->randomNumbers(
-                    new \Random\Randomizer(),
                     $query,
                     $type
                 )

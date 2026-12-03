@@ -19,8 +19,10 @@ services:
     App\:
         resource: '../src/'
 
+    # Déclarer une classe PHP native comme service
+    Random\Randomizer: ~
 
     # Configurer des valeurs à injecter dans le constructeur du service
     App\Service\RandomNumberService:
         arguments: 
-          $adminEmail: 'manager@example.com'
+          $randomizer : '@Random\Randomizer'
