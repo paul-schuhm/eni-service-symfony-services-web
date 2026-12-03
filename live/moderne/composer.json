@@ -12,6 +12,15 @@
         }
     ],
     "require": {
-        "symfony/var-dumper": "^8.2"
+        "symfony/var-dumper": "^8.2",
+        "guzzlehttp/guzzle": "^8.6"
+    },
+    "dev": [
+        "@php -S localhost:5001"
+    ],
+    "scripts": {
+        "dev": [
+            "@php -S localhost:5001"
+        ]
     }
 }
