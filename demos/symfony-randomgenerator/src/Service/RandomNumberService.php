@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Dto\RandomNumberQuery;
+use App\Service\MessageGenerator;
 use Exception;
 
 /**
@@ -12,8 +13,9 @@ use Exception;
 readonly class RandomNumberService
 {
     public function __construct(
-    ) {
-    }
+        public MessageGenerator $messageGenerator,
+        public string $adminEmail
+    ) {}
 
     /**
      * Retourne une séquence de 'quantity' nombre aléatoires de type int ou float,
@@ -25,6 +27,9 @@ readonly class RandomNumberService
     public function randomNumbers(\Random\Randomizer $randomizer, RandomNumberQuery $query, string $type): array
     {
         $result = [];
+
+        var_dump($this->adminEmail);
+        die;
 
         //Fonction de génération de nombres aléatoires
         $rand = NULL;
