@@ -20,9 +20,8 @@ final class PostController extends AbstractController
 {
 
     #[Route('/{id}', name: 'single', methods: ['GET'], requirements: ['id' => '\d+'])]
-    public function single(EntityManagerInterface $em, int $id): JsonResponse
+    public function single(Post $post): JsonResponse
     {
-        $post = $em->getRepository(Post::class)->findBy(['id' => $id]);
         return $this->json([
             'data' => $post
         ]);
