@@ -8,18 +8,33 @@ use App\Entity\Post;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
 # Préfixer toutes les routes de la classe Controller
-#[Route('/posts', name: 'post')]
+#[Route('/posts', name: 'post_')]
 final class PostController extends AbstractController
 {
-    #[Route('', name: 'post_collection', methods: ['POST'])]
+
+    #[Route('/{id}', name: 'single', methods: ['GET'], requirements: ['id' => '\d+'])]
+    public function single(int $id): JsonResponse
+    {
+
+        return $this->json([
+            'data' => "Représentation de article $id en cours de construction..."
+        ]);
+    }
+
+    #[Route('', name: 'collection', methods: ['POST'])]
     //Injecter une instance de EntityManagerInterface dans le controleur
-    public function index(
-        #[MapRequestPayload] DtoPost $postDto,
+    public function list(
+        #[
+            MapRequestPayload(
+                validationFailedStatusCode: Response::HTTP_UNPROCESSABLE_ENTITY
+            )
+        ] DtoPost $postDto,
         EntityManagerInterface $em
     ): Response {
 
@@ -28,7 +43,11 @@ final class PostController extends AbstractController
         $em->persist($post);
         //Effectuer la transaction (appliquer les changements)
         $em->flush();
-        dump($post);
-        return new Response();
+        return new Response(
+            status: Response::HTTP_CREATED,
+            headers: [
+                ['Location' => 'URL A GENERER']
+            ]
+        );
     }
 }

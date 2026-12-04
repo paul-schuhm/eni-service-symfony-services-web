@@ -22,7 +22,8 @@ readonly class Post
         public ?string $content = null,
 
         #[Assert\Date]
-        public ?DateTimeImmutable $publishedAt = null
+        // public ?DateTimeImmutable $publishedAt = null
+        public ?string $publishedAt = null
     ) {}
 
     /**
@@ -34,7 +35,8 @@ readonly class Post
         return new EntityPost(
             title: $this->title,
             content: $this->content,
-            publishedAt: $this->publishedAt
+            // publishedAt: $this->publishedAt
+            publishedAt: new DateTimeImmutable($this->publishedAt)
         );
     }
 }
