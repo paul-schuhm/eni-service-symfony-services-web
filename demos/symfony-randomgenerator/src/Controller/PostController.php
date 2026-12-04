@@ -47,13 +47,11 @@ final class PostController extends AbstractController
         $em->flush();
         return new Response(
             status: Response::HTTP_CREATED,
-            headers: [
-                ['Location' =>
-                $url->generate(
-                    'post_single',
-                    ['id' => $post->getId()]
-                )]
-            ]
+            headers: ['location' =>
+            $url->generate(
+                'post_single',
+                ['id' => $post->getId()]
+            )]
         );
     }
 }
