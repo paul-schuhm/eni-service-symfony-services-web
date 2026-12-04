@@ -29,9 +29,9 @@ final class Version20261204111909 extends AbstractMigration
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('DROP TABLE category');
         $this->addSql('ALTER TABLE post DROP CONSTRAINT FK_5A8A6C8D12469DE2');
         $this->addSql('DROP INDEX IDX_5A8A6C8D12469DE2');
         $this->addSql('ALTER TABLE post DROP category_id');
+        $this->addSql('DROP TABLE category');
     }
 }

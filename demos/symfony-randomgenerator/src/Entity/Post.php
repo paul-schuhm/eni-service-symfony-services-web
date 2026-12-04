@@ -23,7 +23,8 @@ class Post
         #[ORM\Column(length: 500)]
         private ?string $content = null,
 
-        #[ORM\ManyToOne(inversedBy: 'posts')]
+        //Cascade sur le persist
+        #[ORM\ManyToOne(inversedBy: 'posts', cascade: ['persist'])]
         private ?Category $category = null,
 
     ) {}
