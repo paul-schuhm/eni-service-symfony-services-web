@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 # Préfixer toutes les routes de la classe Controller
 #[Route('/posts', name: 'post_')]
@@ -19,11 +20,11 @@ final class PostController extends AbstractController
 {
 
     #[Route('/{id}', name: 'single', methods: ['GET'], requirements: ['id' => '\d+'])]
-    public function single(int $id): JsonResponse
+    public function single(EntityManagerInterface $em, int $id): JsonResponse
     {
-
+        $post = $em->getRepository(Post::class)->findBy(['id' => $id]);
         return $this->json([
-            'data' => "Représentation de article $id en cours de construction..."
+            'data' => $post
         ]);
     }
 
@@ -35,7 +36,8 @@ final class PostController extends AbstractController
                 validationFailedStatusCode: Response::HTTP_UNPROCESSABLE_ENTITY
             )
         ] DtoPost $postDto,
-        EntityManagerInterface $em
+        EntityManagerInterface $em,
+        UrlGeneratorInterface $url
     ): Response {
 
         $post = $postDto->toEntity();
@@ -46,7 +48,11 @@ final class PostController extends AbstractController
         return new Response(
             status: Response::HTTP_CREATED,
             headers: [
-                ['Location' => 'URL A GENERER']
+                ['Location' =>
+                $url->generate(
+                    'post_single',
+                    ['id' => $post->getId()]
+                )]
             ]
         );
     }
