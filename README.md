@@ -3,6 +3,7 @@
 - [Symfony, développer des services Back-End](#symfony-développer-des-services-back-end)
   - [Projet fil rouge](#projet-fil-rouge)
   - [Module 01 : PHP, POO, autoloading avec Composer/PSR-4](#module-01--php-poo-autoloading-avec-composerpsr-4)
+  - [Démos](#démos)
   - [Kit d'outils pour assurer du développement de qualité](#kit-doutils-pour-assurer-du-développement-de-qualité)
     - [Formateur (coding standards)](#formateur-coding-standards)
     - [Analyse statique (linter)](#analyse-statique-linter)
@@ -30,6 +31,10 @@
 - [Accéder à une fiche d'exercices de POO PHP](./exercices-poo.md) pour pratiquer.
 - [Accéder à des démos ciblées sur la POO en PHP](demos/poo/)
 - [Parties 1, 2 et 3 : implémentation *vanilla* PHP sans et avec l'autoloading](demos/composer-autoloading/) et l'usage des outils de qualité de code
+
+## Démos
+
+[Accéder à une démo d'un service web Symfony](https://github.com/paul-schuhm/eni-service-symfony-services-web/tree/main/demos/symfony-service-db-crud-securite) implémentant les points abordés aux [module 4](https://ftp.pschuhmacher.com/symfony-rest/module04-api-symfony.html) et [module 5](https://ftp.pschuhmacher.com/symfony-rest/module05-securite.html).
 
 ## Kit d'outils pour assurer du développement de qualité
 
